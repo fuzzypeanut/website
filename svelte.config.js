@@ -1,13 +1,24 @@
-import adapter from '@sveltejs/adapter-static';
-
-/** @type {import('@sveltejs/kit').Config} */
-const config = {
-	kit: {
-		// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-		// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-		adapter: adapter()
-	}
+import adapter from "@sveltejs/adapter-static";
+export default {
+  kit: {
+    paths: { relative: false },
+    output: { bundleStrategy: "single" },
+    adapter: adapter({ pages: "dist", assets: "dist", fallback: "404.html" }),
+    // Only scripts of this site run. SvelteKit adds the hash of its own start script to each page.
+    csp: {
+      mode: "hash",
+      directives: {
+        "default-src": ["none"],
+        "script-src": ["self"],
+        "style-src": ["self", "unsafe-inline"],
+        "img-src": ["self", "data:"],
+        "font-src": ["self"],
+        "connect-src": ["self"],
+        "manifest-src": ["self"],
+        "base-uri": ["none"],
+        "form-action": ["self"],
+      },
+    },
+    prerender: { handleMissingId: "warn" },
+  },
 };
-
-export default config;
