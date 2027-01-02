@@ -1,0 +1,9 @@
+dist
+.npm
+node_modules
+.svelte-kit
+test-results
+screenshots
+*.log
+.git
+.previous/

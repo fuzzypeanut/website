@@ -1,0 +1,17 @@
+services:
+  development:
+    build:
+      context: .
+      target: dependencies
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./src:/site/src
+      - ./static:/site/static
+    command: ["npx","vite","--host","0.0.0.0"]
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    command: ["npm","test"]

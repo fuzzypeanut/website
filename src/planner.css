@@ -1,0 +1,503 @@
+.count {
+  display: grid;
+  place-items: center;
+  background: var(--fire);
+  color: #171715;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+}
+.work,
+.marketplace {
+  padding-block: 56px 88px;
+}
+.planner h1,
+.marketplace h1 {
+  font-size: clamp(38px, 4.5vw, 72px);
+  margin: 12px 0 28px;
+}
+.marketplace .intro {
+  padding-bottom: 16px;
+}
+.marketplace .lead {
+  font-size: 21px;
+}
+.planner h2 {
+  font-size: clamp(28px, 3vw, 42px);
+  margin-bottom: 22px;
+}
+.planner h3 {
+  font-size: 23px;
+  margin: 30px 0 14px;
+}
+.planner p {
+  font-size: 16px;
+  margin: 12px 0 18px;
+}
+.planner small {
+  font-size: 14px;
+  color: var(--muted);
+  display: block;
+  font-weight: 460;
+}
+.planner :is(button, input, select) {
+  font: inherit;
+  color: inherit;
+  accent-color: var(--accent);
+}
+.planner button,
+.planner .primary {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 650;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+.planner button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.planner button:not(:disabled):hover,
+.planner summary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.planner .small {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 10px;
+}
+.planner button.on,
+.planner button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: #ff5b2410;
+}
+.planner .primary {
+  background: var(--fire);
+  color: #161411;
+  border-color: var(--fire);
+}
+.planner .primary:not(:disabled):hover {
+  color: #111;
+  background: #ff855c;
+}
+.planner .steps {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  margin: 32px 0 44px;
+  gap: 4px;
+}
+.steps button {
+  border: none;
+  border-top: 3px solid var(--rule);
+  border-radius: 0;
+  padding: 12px 2px;
+  justify-content: start;
+  font-size: 14px;
+}
+.steps button span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  background: var(--wash);
+  font-size: 12px;
+}
+.steps button[aria-current],
+.steps button:has(~ [aria-current]) {
+  border-color: var(--fire);
+}
+.steps button[aria-current] span {
+  background: var(--fire);
+  color: #161411;
+}
+.planLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 27%);
+  align-items: start;
+  gap: 4%;
+  margin-bottom: 52px;
+}
+.planner aside {
+  position: sticky;
+  top: 18px;
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--fire);
+  padding: 24px;
+  min-width: 0;
+}
+.planner aside h3,
+.appDetail h3 {
+  margin-top: 0;
+}
+.planner aside p {
+  font-size: 14px;
+}
+.planner aside .btn {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.planner hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 18px 0;
+}
+.pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  min-height: 36px;
+}
+.pick small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.pick button {
+  padding: 4px;
+  min-height: 30px;
+}
+.planner .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0;
+}
+.planner .pager {
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+  margin-top: 32px;
+}
+.pager .primary {
+  margin-left: auto;
+}
+.planner .grid,
+.planner .fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.planner .choice,
+.service,
+.pluginCard,
+.dependency,
+.appDetail {
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 22px;
+  min-width: 0;
+}
+.planner .choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  justify-content: start;
+  padding: 20px;
+  gap: 6px;
+}
+.choice b {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.choice svg {
+  color: var(--accent);
+}
+.choice b + small + svg {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+}
+.pluginCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: start;
+}
+.pluginCard.chosen {
+  border-color: var(--accent);
+}
+.appTitle {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 22px;
+  letter-spacing: -0.045em;
+}
+.appTitle .appIcon {
+  width: 48px;
+}
+.appTitle small {
+  letter-spacing: 0;
+  font-size: 13px;
+}
+.pluginCard p {
+  margin: 6px 0 auto;
+  padding-bottom: 10px;
+}
+.pluginCard .selectApp {
+  width: 100%;
+  margin-top: 8px;
+}
+.appDetail {
+  margin-bottom: 44px;
+  background: var(--wash);
+  padding: 30px;
+}
+.appDetail .selectApp {
+  margin-top: 18px;
+}
+.planner label,
+.planner legend {
+  font-size: 15px;
+  font-weight: 670;
+  display: block;
+}
+.planner :is(input:not([type="checkbox"]), select) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  margin: 7px 0;
+  font-size: 16px;
+  font-weight: 460;
+}
+.planner input[type="file"] {
+  font-size: 13px;
+  padding: 9px;
+}
+.planner input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.planner input[aria-invalid="true"] {
+  border-color: var(--accent);
+}
+.planner label strong {
+  color: var(--accent);
+  font-size: 14px;
+}
+.planner fieldset {
+  border: 1px solid var(--rule);
+  min-width: 0;
+}
+.planner fieldset label {
+  font-weight: 500;
+}
+.planner details {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.planner summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.planner .warn {
+  margin: 14px 0;
+  padding: 14px;
+  border-left: 3px solid var(--fire);
+  background: var(--wash);
+  font-size: 15px;
+}
+.planner pre {
+  background: #181713;
+  color: #faf8f1;
+  padding: 20px;
+  overflow: auto;
+  max-height: 490px;
+  font-size: 14px;
+}
+.dependency {
+  margin: 12px 0;
+}
+.dependency .row {
+  margin-bottom: 0;
+}
+.architecture {
+  padding: 22px;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  text-align: center;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+}
+.architecture > span {
+  color: var(--accent);
+  font-size: 23px;
+}
+.foundation {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px;
+  font-weight: 700;
+}
+.nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.nodes b {
+  font-size: 14px;
+  flex: 1 1 140px;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.nodes .external {
+  border: 1px dashed var(--accent);
+}
+.nodes small {
+  font-size: 12px;
+}
+@media (min-width: 1150px) {
+  .marketplace .grid,
+  .planner .hostsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .marketplace .pluginCard {
+    padding: 18px;
+  }
+  .marketplace .appTitle {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .marketplace .appIcon {
+    width: 39px;
+  }
+}
+@media (max-width: 1080px) {
+  .planner .steps {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .planLayout {
+    gap: 22px;
+  }
+  .planner aside {
+    padding: 16px;
+  }
+  .pluginCard,
+  .service {
+    padding: 16px;
+  }
+}
+@media (max-width: 930px) {
+  .planLayout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .planner aside {
+    position: static;
+    max-height: none;
+  }
+  .planner .grid {
+    gap: 10px;
+  }
+}
+@media (max-width: 650px) {
+  .work,
+  .marketplace {
+    padding: 32px 0;
+  }
+  .planner .steps {
+    gap: 8px 3px;
+    margin: 20px 0 28px;
+  }
+  .steps button {
+    font-size: 11px;
+    flex-direction: column;
+    padding: 6px 0;
+    gap: 3px;
+  }
+  .planner .grid,
+  .planner .fields {
+    grid-template-columns: 100%;
+  }
+  .planner .choice {
+    padding: 15px;
+  }
+  .planner .hostsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hostsGrid b {
+    font-size: 16px;
+  }
+  .planner h1 {
+    font-size: 34px;
+  }
+  .architecture {
+    padding: 12px;
+  }
+  .planner .pager button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+  .planLayout > * {
+    min-width: 0;
+  }
+  .planner .btn {
+    white-space: normal;
+  }
+}
+.reviewFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px;
+}
+.reviewFields > div {
+  border-top: 1px solid var(--rule);
+  padding: 10px 0;
+}
+.reviewFields dt {
+  font-weight: 650;
+  font-size: 14px;
+}
+.reviewFields dd {
+  margin: 4px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.mobileSummary {
+  display: none;
+}
+@media (max-width: 930px) {
+  .mobileSummary {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px;
+    margin-bottom: 20px;
+  }
+  .mobileSummary:hover {
+    color: var(--paper);
+  }
+  .planner :is(input, button, select, aside) {
+    scroll-margin-top: 64px;
+  }
+}
